@@ -1,0 +1,45 @@
+111_patched_true_adc_endpoint_v5
+
+本版基于你刚刚实测的电位器数据修改：
+- 通道约定：CH0=右前，CH1=左后，CH2=左前，CH3=右后。
+- 已确认：向下扇动时 ADC 变大。
+- 真实端点：
+  CH0 右前：上 883，摆正 2230，下 3680
+  CH1 左后：上 880，摆正 2150，下 3555
+  CH2 左前：上 673，摆正 1875，下 3315
+  CH3 右后：上 820，摆正 2030，下 3610
+
+主要修改：
+1. Core/Inc/main.h
+   - CH0~CH3 的 TARGET_LOW/HIGH 改成实测最上/最下 ADC。
+
+2. Core/Src/main.c
+   - 版本标记改为 endpoint_closed_loop_true_adc_cal_v5_2026_07_07。
+   - fly_center_trim 改为 {-51, -67, -119, -185}，使四路固定中心分别落在实测摆正 ADC。
+   - Mode 2 飞行闭环端点目标：
+     EP_DOWN_AMP_ADC = 700
+     EP_UP_AMP_ADC   = 420
+     EP_TARGET_MARGIN_ADC = 150
+   - 为了让更大行程有时间闭环到位：
+     EP_DOWN_TIMEOUT_MS = 230
+     EP_UP_TIMEOUT_MS   = 180
+   - Mode 1 立翅/中位保持改为实测摆正值：2230, 2150, 1875, 2030。
+   - Mode 0 平翅/收姿态改为靠近最上端但保留余量：1000, 1000, 800, 940。
+
+使用注意：
+- 我没有重新生成 Keil 的 hex/axf；请在 Keil 里执行 Rebuild，再 Download。
+- 旧的 MDK-ARM/fly 输出文件已删除，避免误刷旧 hex。
+- 首次测试请吊着或放电子秤上测，不要直接满电长时间堵转。
+- Keil Watch 建议观察：
+  ep_timeout_now
+  ep_stroke_elapsed_ms
+  ep_reached_now[4]
+  pwm_now[4]
+  fly_track_error_now[4]
+  fly_adc_velocity[4]
+  ep_down_target_now[4]
+  ep_up_target_now[4]
+
+判断：
+- ep_timeout_now 很少为 1，且 ep_reached_now 经常四路都为 1：说明能到位，下一步可以继续加 EP_DOWN_AMP_ADC 或缩短 timeout。
+- ep_timeout_now 经常为 1，pwm_now 经常接近 19600：说明电机/驱动/电池吃力，不要继续加频率。

@@ -1,0 +1,21 @@
+# Keil build files
+*.o
+*.d
+*.crf
+*.lnp
+*.axf
+*.htm
+*.map
+*.sct
+*.dep
+*.iex
+*.Administrator
+*.uvguix.*
+*.bak
+*.hex
+*.bin
+
+# Keil Folders
+Objects/
+Listings/
+DebugConfig/

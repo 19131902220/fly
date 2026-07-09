@@ -1,0 +1,44 @@
+仿生蝴蝶飞行PID版修改说明
+
+一、修改范围
+1. 只修改 Core/Src/main.c。
+2. 只在 elrs_data.Mode == 2 的飞行/扑翼模式中加入 PID。
+3. elrs_data.Mode == 1 的立翅/中位模式仍使用原固定位置控制，不启用PID。
+4. elrs_data.Mode == 0 的平翅/收姿态模式仍使用原固定位置控制，不启用PID。
+5. Switch == 0 时四路电机全部PWM清零。
+
+二、核心逻辑
+飞行模式下，每个电机根据当前扑翼相位 global_target_zone 选择高/低目标位，使用电位器ADC反馈计算位置误差，再由整数PID计算PWM。
+方向仍由位置误差决定：
+error > 0 表示ADC需要增大，dir = 0；
+error < 0 表示ADC需要减小，dir = 1；
+到达目标附近后 dir = 2，PWM = 0。
+
+三、遥控器转向微调
+沿用原代码的通道 channels.value_0 作为转向输入。
+电机0/1侧目标 = 原限位 + turn_offset；
+电机2/3侧目标 = 原限位 - turn_offset。
+这样可以形成左右扑翼行程差，用于飞行路径微调和拐弯。
+
+四、主要调参位置
+参数在 Core/Src/main.c 的 USER CODE BEGIN 0 区域：
+
+#define FLY_PWM_MAX              2400
+#define FLY_PWM_MIN               850
+#define FLY_DEADBAND_ADC           25
+#define FLY_REACH_MARGIN_ADC       45
+#define FLY_TURN_OFFSET_LIMIT     120
+#define FLY_PID_I_LIMIT          3000
+#define FLY_PID_KP                 5
+#define FLY_PID_KI                 0
+#define FLY_PID_KD                 1
+
+五、调试建议
+1. 如果仍然越过限位，优先增大 FLY_REACH_MARGIN_ADC，例如 45 -> 60 -> 80；或者降低 FLY_PWM_MAX，例如 2400 -> 2200 -> 2000。
+2. 如果接近限位时电机无力或停在半路，增大 FLY_PWM_MIN，例如 850 -> 950 -> 1050。
+3. 如果飞行扑翼太慢或转向响应弱，小幅增大 FLY_PID_KP 或 FLY_PWM_MAX。
+4. 如果端点附近抖动，增大 FLY_DEADBAND_ADC 或降低 FLY_PID_KD。
+5. 如果转弯太猛，降低 FLY_TURN_OFFSET_LIMIT；如果转弯不明显，增大 FLY_TURN_OFFSET_LIMIT，但不要让目标限位超过实际ADC可达范围。
+
+六、注意
+当前PID是基于电位器位置反馈的扑翼端点位置PID，不是基于IMU姿态角的姿态闭环。它能改善端点限位、扑翼一致性，并允许遥控器通过左右行程差微调路径，但不能替代完整飞控姿态控制。

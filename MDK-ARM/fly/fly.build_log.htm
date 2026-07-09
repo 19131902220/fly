@@ -1,0 +1,128 @@
+<html>
+<body>
+<pre>
+<h1>µVision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: ¦ÌVision V5.43.1.0
+Copyright (C) 2025 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: a 1355580041@qq.com, a, LIC=X96CK-ZVBGQ-ARHXW-QVVH1-C8LHB-A9FE1
+ 
+Tool Versions:
+Toolchain:       MDK-ARM Plus  Version: 5.43.0.0
+Toolchain Path:  C:\Users\13555\AppData\Local\Keil_v5\ARM\ARMCC\Bin
+C Compiler:      Armcc.exe V5.06 update 6 (build 750)
+Assembler:       Armasm.exe V5.06 update 6 (build 750)
+Linker/Locator:  ArmLink.exe V5.06 update 6 (build 750)
+Library Manager: ArmAr.exe V5.06 update 6 (build 750)
+Hex Converter:   FromElf.exe V5.06 update 6 (build 750)
+CPU DLL:         SARMCM3.DLL V5.43.0.0
+Dialog DLL:      DARMCM1.DLL V1.19.6.0
+Target DLL:      STLink\ST-LINKIII-KEIL_SWO.dll V3.3.1.0
+Dialog DLL:      TARMCM1.DLL V1.14.6.0
+ 
+<h2>Project:</h2>
+C:\Users\13555\Downloads\111_outer_inner_position_loop_v8\111\MDK-ARM\fly.uvprojx
+Project File Date:  07/08/2026
+
+<h2>Output:</h2>
+*** Using Compiler 'V5.06 update 6 (build 750)', folder: 'C:\Users\13555\AppData\Local\Keil_v5\ARM\ARMCC\Bin'
+Rebuild target 'fly'
+assembling startup_stm32g031xx.s...
+compiling stm32g0xx_ll_adc.c...
+compiling speed.c...
+compiling tim.c...
+compiling stm32g0xx_hal_msp.c...
+compiling dma.c...
+compiling stm32g0xx_hal_adc_ex.c...
+compiling usart.c...
+compiling adc.c...
+compiling gpio.c...
+compiling main.c...
+../Core/Src/main.c(162): warning:  #550-D: variable "last_fly_zone"  was set but never used
+  static uint8_t last_fly_zone = 0xFF;
+../Core/Src/main.c(168): warning:  #550-D: variable "fly_target_now"  was set but never used
+  static uint16_t fly_target_now[4] = {0, 0, 0, 0};
+../Core/Src/main.c(169): warning:  #550-D: variable "fly_track_error_now"  was set but never used
+  static int16_t  fly_track_error_now[4] = {0, 0, 0, 0};
+../Core/Src/main.c(170): warning:  #550-D: variable "fly_desired_dir_now"  was set but never used
+  static uint8_t  fly_desired_dir_now[4] = {0, 0, 0, 0};
+../Core/Src/main.c(179): warning:  #177-D: variable "fly_pwm_trim"  was declared but never referenced
+  static int16_t fly_pwm_trim[4]    = {0, 0, 0, 0};
+../Core/Src/main.c(297): warning:  #177-D: variable "COS_Q15_15"  was declared but never referenced
+  static const int16_t COS_Q15_15[9] = {
+../Core/Src/main.c(301): warning:  #177-D: function "q15_mul_local"  was declared but never referenced
+  static inline int16_t q15_mul_local(int16_t a, int16_t b)
+../Core/Src/main.c(306): warning:  #550-D: variable "fly_cos_idx"  was set but never used
+  static uint8_t  fly_cos_idx = 0;
+../Core/Src/main.c(307): warning:  #550-D: variable "fly_cos_dir"  was set but never used
+  static int8_t   fly_cos_dir = 1;
+../Core/Src/main.c(308): warning:  #550-D: variable "fly_cos_next_tick"  was set but never used
+  static uint32_t fly_cos_next_tick = 0;
+../Core/Src/main.c(309): warning:  #550-D: variable "fly_cos_target"  was set but never used
+  static uint16_t fly_cos_target[4] = {2048, 2048, 2048, 2048};
+../Core/Src/main.c(313): warning:  #177-D: function "Fly_Cos_State_Reset"  was declared but never referenced
+  static void Fly_Cos_State_Reset(uint32_t now)
+../Core/Src/main.c(418): warning:  #177-D: function "Fly_Center_Observe_And_Update"  was declared but never referenced
+  static void Fly_Center_Observe_And_Update(uint32_t now)
+../Core/Src/main.c(483): warning:  #177-D: function "Fly_Center_Directional_Boost"  was declared but never referenced
+  static uint16_t Fly_Center_Directional_Boost(uint8_t motor_id, uint8_t out_dir)
+../Core/Src/main.c(523): warning:  #177-D: function "Fly_Soften_FF"  was declared but never referenced
+  static uint16_t Fly_Soften_FF(uint16_t ff_pwm, int32_t abs_e, uint16_t half_pos_ms)
+../Core/Src/main.c(546): warning:  #177-D: function "Fly_Brake_Check"  was declared but never referenced
+  static uint8_t Fly_Brake_Check(uint8_t motor_id,
+../Core/Src/main.c(593): warning:  #177-D: function "Fly_PID_Update"  was declared but never referenced
+  static uint16_t Fly_PID_Update(uint8_t motor_id, int16_t error, uint16_t ff_pwm)
+../Core/Src/main.c(777): warning:  #177-D: function "Fly_Make_Target"  was declared but never referenced
+  static uint16_t Fly_Make_Target(uint8_t motor_id, uint32_t now, uint8_t *desired_dir, uint16_t *half_pos_ms)
+../Core/Src/main.c: 18 warnings, 0 errors
+compiling stm32g0xx_it.c...
+compiling elrs.c...
+compiling stm32g0xx_ll_rcc.c...
+compiling stm32g0xx_hal_rcc.c...
+compiling stm32g0xx_hal_adc.c...
+compiling stm32g0xx_hal_dma_ex.c...
+compiling stm32g0xx_hal_pwr.c...
+compiling stm32g0xx_hal_gpio.c...
+compiling stm32g0xx_hal_dma.c...
+compiling stm32g0xx_hal_flash_ex.c...
+compiling stm32g0xx_hal_flash.c...
+compiling stm32g0xx_hal_rcc_ex.c...
+compiling stm32g0xx_hal_cortex.c...
+compiling stm32g0xx_hal_pwr_ex.c...
+compiling stm32g0xx_hal.c...
+compiling stm32g0xx_hal_exti.c...
+compiling stm32g0xx_hal_tim_ex.c...
+compiling stm32g0xx_hal_tim.c...
+compiling system_stm32g0xx.c...
+compiling stm32g0xx_hal_uart_ex.c...
+compiling stm32g0xx_hal_uart.c...
+linking...
+Program Size: Code=16892 RO-data=368 RW-data=380 ZI-data=2452  
+FromELF: creating hex file...
+"fly\fly.axf" - 0 Error(s), 18 Warning(s).
+
+<h2>Software Packages used:</h2>
+
+Package Vendor: ARM
+                https://www.keil.com/pack/ARM.CMSIS.6.3.0.pack
+                ARM::CMSIS@6.3.0
+                CMSIS (Common Microcontroller Software Interface Standard)
+   * Component: CORE Version: 6.2.0
+
+Package Vendor: Keil
+                https://www.keil.com/pack/Keil.STM32G0xx_DFP.2.1.0.pack
+                Keil::STM32G0xx_DFP@2.1.0
+                STMicroelectronics STM32G0 Series Device Support
+
+<h2>Collection of Component include folders:</h2>
+  ./RTE/_fly
+  C:/Users/13555/AppData/Local/Arm/Packs/ARM/CMSIS/6.3.0/CMSIS/Core/Include
+
+<h2>Collection of Component Files used:</h2>
+
+   * Component: ARM::CMSIS:CORE@6.2.0
+      Include file:  CMSIS/Core/Include/tz_context.h
+Build Time Elapsed:  00:00:06
+</pre>
+</body>
+</html>
